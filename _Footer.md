@@ -1,0 +1,1 @@
+[Register Multipliers](https://github.com/rageTrash/TBOIMultiplierManager/wiki/Register-Multipliers)
