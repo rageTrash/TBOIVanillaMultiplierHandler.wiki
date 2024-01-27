@@ -1,4 +1,3 @@
-##Installation
 Move the MultiplierManager.lua to your mod and put
 ```lua
 include({file path}".MultiplierManager")
