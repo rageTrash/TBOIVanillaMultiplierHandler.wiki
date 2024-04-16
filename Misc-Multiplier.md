@@ -1,21 +1,21 @@
-## AddMultiplierCondition
+## AddMiscMultiplier
 
 ```lua
-function MultiplierManager:AddMultiplierCondition(StatType : string, ConditionName : string, Condition : function(_, player : userdata, IsBaseStat : bool) or bool,  Result : function(_, player : userdata, IsBaseStat : bool) or float)
+function MultiplierManager:AddMiscMultiplier(StatType : string, MultName : string, Condition : function(_, player : userdata, IsBaseStat : bool) or bool,  Mult : function(_, player : userdata, IsBaseStat : bool) or float)
 ```
 
 - `StatType` : String - Stat type (damage, tears, range, etc)
 
-- `ConditionName` : String - Name of the condition
+- `MultName` : String - Name of the condition
 
 - `Condition` : Function or Bool - Returns '**True**' or '**False**' if the condition is met. You can set it as '**True**' to be allway be execute
 
-- `Result` : function or float - Returns the multiplier to apply
+- `Mult` : function or float - Returns the multiplier to apply
 
 ### Example
 
 ```lua
-function MultiplierManager:AddMultiplierCondition(
+function MultiplierManager:AddMiscMultiplier(
     "Damage", -- stat type
     "Pentagram multiplier", -- name of the condition
     function(_, player) -- condition
@@ -27,7 +27,7 @@ function MultiplierManager:AddMultiplierCondition(
 )
 
 
-function MultiplierManager:AddMultiplierCondition(
+function MultiplierManager:AddMiscMultiplier(
     "Tears", -- stat type
     "Cry Onion multiplier", -- name of the condition
     true, -- is allways gives a result
@@ -39,13 +39,13 @@ function MultiplierManager:AddMultiplierCondition(
 )
 ```
 
-## GetMultiplierCondition
+## GetMiscMultiplier
 
 ```lua
-function MultiplierManager:GetMultiplierCondition(StatType : string, ConditionName : string)
+function MultiplierManager:GetMiscMultiplier(StatType : string, MultName : string)
 ```
 
-- `StatType` : String - Stat type (damage, tears, range, etc)
+- `MultName` : String - Stat type (damage, tears, range, etc)
 
 - `ConditionName` : String - Name of the condition
 
@@ -53,5 +53,5 @@ function MultiplierManager:GetMultiplierCondition(StatType : string, ConditionNa
   
   - `Condition` - Function(_, player : userdata, IsBaseStat : Bool) [return : Bool] or Bool
   
-  - `Result` - Function(_, player : userdata, IsBaseStat : Bool) [return : Float] or Float
+  - `Mult` - Function(_, player : userdata, IsBaseStat : Bool) [return : Float] or Float
 
