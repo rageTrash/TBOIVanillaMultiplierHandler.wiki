@@ -1,4 +1,4 @@
-## ApplyMultipliers
+## ApplyMultiplier
 
 ```lua
 function MultiplierManager:ApplyMultiplier(AddStat : float, EntityPlayer : userdata, MultiplierType : string)
