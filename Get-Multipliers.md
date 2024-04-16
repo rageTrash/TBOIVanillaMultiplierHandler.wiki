@@ -1,7 +1,7 @@
-## GetItemMultipliers
+## GetItem
 
 ```lua
-function MultiplierManager:GetItemMultipliers(CollectibleType : Int)
+function MultiplierManager:GetItem(CollectibleType : Int)
 ```
 
 - `CollectibleType` : Integer - Item ID
@@ -27,7 +27,7 @@ local Mod = RegisterMod("YourMod", 1)
 
 function Mod:DoCache(player, cacheflag)
     -- prints all Heamolacria multipliers
-    for StatType, Multiplier in pairs(MultiplierManager:GetItemMultipliers(CollectibleType.COLLECTIBLE_HAEMOLACRIA)) do
+    for StatType, Multiplier in pairs(MultiplierManager:GetItem(CollectibleType.COLLECTIBLE_HAEMOLACRIA)) do
         local printMult = 0
         if type(Multiplier) == "function" then
             printMult = Multiplier(_, player)
@@ -40,10 +40,10 @@ end
 Mod:AddCallback(ModCallbacks.MC_EVALUATE_CACHE, Mod.DoCache)
 ```
 
-## GetTrinketMultipliers
+## GetTrinket
 
 ```lua
-function MultiplierManager:GetTrinketMultipliers(TrinketType : Int)
+function MultiplierManager:GetTrinket(TrinketType : Int)
 ```
 
 - `TrinketType` : Integer - Trinket ID
@@ -69,7 +69,7 @@ local Mod = RegisterMod("YourMod", 1)
 
 function Mod:DoCache(player, cacheflag)
     -- prints all Cracked Crown multipliers
-    for StatType, Multiplier in pairs(MultiplierManager:GetTrinketMultipliers(TrinektType.TRINKET_CRACKED_CROWN)) do
+    for StatType, Multiplier in pairs(MultiplierManager:GetTrinket(TrinektType.TRINKET_CRACKED_CROWN)) do
         local printMult = 0
         if type(Multiplier) == "function" then
             printMult = Multiplier(_, player)
@@ -82,10 +82,10 @@ end
 Mod:AddCallback(ModCallbacks.MC_EVALUATE_CACHE, Mod.DoCache)
 ```
 
-## GetPlayerMultipliers
+## GetPlayer
 
 ```lua
-function MultiplierManager:GetPlayerMultipliers(PlayerType : Int)
+function MultiplierManager:GetPlayer(PlayerType : Int)
 ```
 
 - `PlayerType` : Integer - Player ID
@@ -112,7 +112,7 @@ local Mod = RegisterMod("YourMod", 1)
 function Mod:DoCache(player, cacheflag)
     if player:GetPlayerType() ~= PlayerType.PLAYER_ISAAC then return end
     -- prints isaac damage multiplier
-    print(MultiplierManager:GetPlayerMultipliers(PlayerType.PLAYER_ISAAC).Damage)
+    print(MultiplierManager:GetPlayer(PlayerType.PLAYER_ISAAC).Damage)
 end
 Mod:AddCallback(ModCallbacks.MC_EVALUATE_CACHE, Mod.DoCache)
 ```
@@ -123,7 +123,7 @@ local Mod = RegisterMod("YourMod", 1)
 function Mod:DoCache(player, cacheflag)
     if player:GetPlayerType() ~= PlayerType.PLAYER_EVE_B then return end
     -- prints all tainted eves multipliers
-    for StatType, Multiplier in pairs(MultiplierManager:GetPlayerMultipliers(PlayerType.PLAYER_EVE_B)) do
+    for StatType, Multiplier in pairs(MultiplierManager:GetPlayer(PlayerType.PLAYER_EVE_B)) do
         local printMult = 0
         if type(Multiplier) == "function" then
             printMult = Multiplier(_, player)
@@ -139,7 +139,7 @@ Mod:AddCallback(ModCallbacks.MC_EVALUATE_CACHE, Mod.DoCache)
 ## GetCrackedCrownMultiplier
 
 ```lua
-function MultiplierManager:GetCrackedCrownMultiplier(EntityPlayer : userdata)
+function MultiplierManager:GetCrackedCrown(EntityPlayer : userdata)
 ```
 
 - `EntityPlayer` : userdata
@@ -153,15 +153,15 @@ local Mod = RegisterMod("YourMod", 1)
 
 function Mod:DoChache(player, cacheflag)
     -- print the player Cracked Crown multiplier
-    print(MultiplierManager:GetCrackedCrownMultiplier(player))
+    print(MultiplierManager:GetCrackedCrown(player))
 end
 Mod:AddCallback(ModCallbacks.MC_EVALUATE_CACHE, Mod.DoCache)
 ```
 
-## GetDamageMultiplier
+## GetPlayerDamage
 
 ```lua
-function MultiplierManager:GetDamageMultiplier(EntityPlayer : userdata, IsBaseStats : boolean)
+function MultiplierManager:GetPlayerDamage(EntityPlayer : userdata, IsBaseStats : boolean)
 ```
 
 - `EntityPlayer` : userdata
@@ -177,17 +177,17 @@ local Mod = RegisterMod("YourMod", 1)
 
 function Mod:DoChache(player, cacheflag)
     -- prints the player total damage multiplier
-    print(MultiplierManager:GetDamageMultiplier(player))
+    print(MultiplierManager:GetPlayerDamage(player))
     -- prints the player total damage multiplier without the Cracked Crown multiplier
-    print(MultiplierManager:GetDamageMultiplier(player, true))
+    print(MultiplierManager:GetPlayerDamage(player, true))
 end
 Mod:AddCallback(ModCallbacks.MC_EVALUATE_CACHE, Mod.DoCache)
 ```
 
-## GetTearsMultiplier
+## GetPlayerTears
 
 ```lua
-function MultiplierManager:GetTearsMultiplier(EntityPlayer : userdata, IsBaseStats : boolean)
+function MultiplierManager:GetPlayerTears(EntityPlayer : userdata, IsBaseStats : boolean)
 ```
 
 - `EntityPlayer` : userdata
@@ -203,17 +203,17 @@ local Mod = RegisterMod("YourMod", 1)
 
 function Mod:DoCache(player, cacheflag)
     -- prints the player total tear multiplier
-    print(MultiplierManager:GetTearsMultiplier(player))
+    print(MultiplierManager:GetPlayerTears(player))
     -- prints the player total tear multiplier without the Cracked Crown multiplier
-    print(MultiplierManager:GetTearsMultiplier(player, true))
+    print(MultiplierManager:GetPlayerTears(player, true))
 end
 Mod:AddCallback(ModCallbacks.MC_EVALUATE_CACHE, Mod.DoCache)
 ```
 
-## GetSpeedMultiplier
+## GetPlayerSpeed
 
 ```lua
-function MultiplierManager:GetSpeedMultiplier(EntityPlayer : userdata, IsBaseStats : boolean)
+function MultiplierManager:GetPlayerSpeed(EntityPlayer : userdata, IsBaseStats : boolean)
 ```
 
 - `EntityPlayer` : userdata
@@ -229,17 +229,17 @@ local Mod = RegisterMod("YourMod", 1)
 
 function Mod:DoCache(player, cacheflag)
     -- prints the player total speed multiplier
-    print(MultiplierManager:GetSpeedMultiplier(player))
+    print(MultiplierManager:GetPlayerSpeed(player))
     -- prints the player total speed multiplier without the Cracked Crown multiplier
-    print(MultiplierManager:GetSpeedMultiplier(player, true))
+    print(MultiplierManager:GetPlayerSpeed(player, true))
 end
 Mod:AddCallback(ModCallbacks.MC_EVALUATE_CACHE, Mod.DoCache)
 ```
 
-## GetRangeMultiplier
+## GetPlayerRange
 
 ```lua
-function MultiplierManager:GetRangeMultiplier(EntityPlayer : userdata, IsBaseStats : boolean)
+function MultiplierManager:GetPlayerRange(EntityPlayer : userdata, IsBaseStats : boolean)
 ```
 
 - `EntityPlayer` : userdata
@@ -255,17 +255,17 @@ local Mod = RegisterMod("YourMod", 1)
 
 function Mod:DoCache(player, cacheflag)
     -- prints the player total range multiplier
-    print(MultiplierManager:GetRangeMultiplier(player))
+    print(MultiplierManager:GetPlayerRange(player))
     -- prints the player total range multiplier without the Cracked Crown multiplier
-    print(MultiplierManager:GetRangeMultiplier(player, true))
+    print(MultiplierManager:GetPlayerRange(player, true))
 end
 Mod:AddCallback(ModCallbacks.MC_EVALUATE_CACHE, Mod.DoCache)
 ```
 
-## GetShotSpeedMultiplier
+## GetPlayerShotSpeed
 
 ```lua
-function MultiplierManager:GetShotSpeedMultiplier(EntityPlayer : userdata, IsBaseStats : boolean)
+function MultiplierManager:GetPlayerShotSpeed(EntityPlayer : userdata, IsBaseStats : boolean)
 ```
 
 - `EntityPlayer` : userdata
@@ -281,17 +281,17 @@ local Mod = RegisterMod("YourMod", 1)
 
 function Mod:DoCache(player, cacheflag)
     -- prints the player total shotspeed multiplier
-    print(MultiplierManager:GetShotSpeedMultiplier(player))
+    print(MultiplierManager:GetPlayerShotSpeed(player))
     -- prints the player total shotspeed multiplier without the Cracked Crown multiplier
-    print(MultiplierManager:GetShotSpeedMultiplier(player, true))
+    print(MultiplierManager:GetPlayerShotSpeed(player, true))
 end
 Mod:AddCallback(ModCallbacks.MC_EVALUATE_CACHE, Mod.DoCache)
 ```
 
-## GetLuckMultiplier
+## GetPlayerLuck
 
 ```lua
-function MultiplierManager:GetLuckMultiplier(EntityPlayer : userdata, IsBaseStats : boolean)
+function MultiplierManager:GetPlayerLuck(EntityPlayer : userdata, IsBaseStats : boolean)
 ```
 
 - `EntityPlayer` : userdata
@@ -309,7 +309,7 @@ local Mod = RegisterMod("YourMod", 1)
 
 function Mod:DoCache(player, cacheflag)
     -- print the player luck multiplier
-    print(MultiplierManager:GetLuckMultiplier(player))
+    print(MultiplierManager:GetPlayerLuck(player))
 end
 Mod:AddCallback(ModCallbacks.MC_EVALUATE_CACHE, Mod.DoCache)
 ```
