@@ -1,7 +1,7 @@
-## RegisterItemMultipliers
+## RegisterItem
 
 ```lua
-function MultiplierManager:RegisterItemMultipliers(CollectibleType : Int, Multipliers : table)
+function MultiplierManager:RegisterItem(CollectibleType : Int, Multipliers : table)
 ```
 
 - ` CollectibleType` : Integer - Item ID
@@ -34,16 +34,16 @@ function YourMod:RangeMult(player)
     return 0.6
 end
 
-MultiplierManager:RegisterItemMultipliers(CustomItemId, {
+MultiplierManager:RegisterItem(CustomItemId, {
     Damage = 1.5,
     Range = YourMod.RangeMult
 })
 ```
 
-## RegisterTrinketMultipliers
+## RegisterTrinket
 
 ```lua
-function MultiplierManager:RegisterTrinketMultipliers(TrinketType : Int, Multipliers : table)
+function MultiplierManager:RegisterTrinket(TrinketType : Int, Multipliers : table)
 ```
 
 - `TrinketType` : Integer - Trinket ID
@@ -73,16 +73,16 @@ function YourMod:TearsMult(player)
     return 1 + player:GetTrinketMultiplier(CustomTrinketId) * 0.05
 end
 
-MultiplierManager:RegisterTrinketMultipliers(CustomTrinketId, {
+MultiplierManager:RegisterTrinket(CustomTrinketId, {
     Tears = YourMod.TearsMult,
     ShotSpeed = 0.8
 })
 ```
 
-## RegisterPlayerMultipliers
+## RegisterPlayer
 
 ```lua
-function MultiplierManager:RegisterPlayerMultipliers(PlayerType : Int, Multipliers : table)
+function MultiplierManager:RegisterPlayer(PlayerType : Int, Multipliers : table)
 ```
 
 - `PlayerType` : Integer - Player ID
@@ -115,7 +115,7 @@ function YourMod:TearsMult(player)
     return 0.9
 end
 
-MultiplierManager:RegisterPlayerMultipliers(CustomCharacterId, {
+MultiplierManager:RegisterPlayer(CustomCharacterId, {
     Damage = 1.3, 
     Tears = YourMod.TearsMult
 })
