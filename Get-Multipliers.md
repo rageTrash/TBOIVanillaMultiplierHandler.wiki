@@ -158,6 +158,30 @@ end
 Mod:AddCallback(ModCallbacks.MC_EVALUATE_CACHE, Mod.DoCache)
 ```
 
+## CanGiveCrackedCrowMult
+
+```lua
+function MultiplierManager:CanGiveCrackedCrowMult(EntityPlayer : userdata, StatType : string)
+```
+
+- `EntityPlayer` : userdata
+
+- `StatType` : String - Stat type (damage, tears, range, etc)
+
+- `Return` : Boolean
+
+### Example
+
+```lua
+local Mod = RegisterMod("YourMod", 1)
+
+function Mod:DoChache(player, cacheflag)
+    -- print if can give Cracked Crown multiplier to the player damage
+    print(MultiplierManager:CanGiveCrackedCrowMult(player, "damage"))
+end
+Mod:AddCallback(ModCallbacks.MC_EVALUATE_CACHE, Mod.DoCache)
+```
+
 ## GetPlayerDamage
 
 ```lua
