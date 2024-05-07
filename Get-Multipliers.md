@@ -185,12 +185,10 @@ Mod:AddCallback(ModCallbacks.MC_EVALUATE_CACHE, Mod.DoCache)
 ## GetPlayerDamage
 
 ```lua
-function MultiplierManager:GetPlayerDamage(EntityPlayer : userdata, IsBaseStats : boolean)
+function MultiplierManager:GetPlayerDamage(EntityPlayer : userdata)
 ```
 
 - `EntityPlayer` : userdata
-
-- `IsBaseStats` : Boolean - Just to know if is applying to the base stats - Default False
 
 - `Return` : Float
 
@@ -202,8 +200,6 @@ local Mod = RegisterMod("YourMod", 1)
 function Mod:DoChache(player, cacheflag)
     -- prints the player total damage multiplier
     print(MultiplierManager:GetPlayerDamage(player))
-    -- prints the player total damage multiplier without the Cracked Crown multiplier
-    print(MultiplierManager:GetPlayerDamage(player, true))
 end
 Mod:AddCallback(ModCallbacks.MC_EVALUATE_CACHE, Mod.DoCache)
 ```
@@ -211,12 +207,10 @@ Mod:AddCallback(ModCallbacks.MC_EVALUATE_CACHE, Mod.DoCache)
 ## GetPlayerTears
 
 ```lua
-function MultiplierManager:GetPlayerTears(EntityPlayer : userdata, IsBaseStats : boolean)
+function MultiplierManager:GetPlayerTears(EntityPlayer : userdata)
 ```
 
 - `EntityPlayer` : userdata
-
-- `IsBaseStats` : Boolean - Just to know if is applying to the base stats - Default False
 
 - `Return` : Float
 
@@ -228,8 +222,6 @@ local Mod = RegisterMod("YourMod", 1)
 function Mod:DoCache(player, cacheflag)
     -- prints the player total tear multiplier
     print(MultiplierManager:GetPlayerTears(player))
-    -- prints the player total tear multiplier without the Cracked Crown multiplier
-    print(MultiplierManager:GetPlayerTears(player, true))
 end
 Mod:AddCallback(ModCallbacks.MC_EVALUATE_CACHE, Mod.DoCache)
 ```
@@ -237,12 +229,10 @@ Mod:AddCallback(ModCallbacks.MC_EVALUATE_CACHE, Mod.DoCache)
 ## GetPlayerSpeed
 
 ```lua
-function MultiplierManager:GetPlayerSpeed(EntityPlayer : userdata, IsBaseStats : boolean)
+function MultiplierManager:GetPlayerSpeed(EntityPlayer : userdata)
 ```
 
 - `EntityPlayer` : userdata
-
-- `IsBaseStats` : Boolean - Just to know if is applying to the base stats - Default False
 
 - `Return` : Float
 
@@ -254,8 +244,6 @@ local Mod = RegisterMod("YourMod", 1)
 function Mod:DoCache(player, cacheflag)
     -- prints the player total speed multiplier
     print(MultiplierManager:GetPlayerSpeed(player))
-    -- prints the player total speed multiplier without the Cracked Crown multiplier
-    print(MultiplierManager:GetPlayerSpeed(player, true))
 end
 Mod:AddCallback(ModCallbacks.MC_EVALUATE_CACHE, Mod.DoCache)
 ```
@@ -263,12 +251,10 @@ Mod:AddCallback(ModCallbacks.MC_EVALUATE_CACHE, Mod.DoCache)
 ## GetPlayerRange
 
 ```lua
-function MultiplierManager:GetPlayerRange(EntityPlayer : userdata, IsBaseStats : boolean)
+function MultiplierManager:GetPlayerRange(EntityPlayer : userdata)
 ```
 
 - `EntityPlayer` : userdata
-
-- `IsBaseStats` : Boolean - Just to know if is applying to the base stats - Default False
 
 - `Return` : Float
 
@@ -279,9 +265,7 @@ local Mod = RegisterMod("YourMod", 1)
 
 function Mod:DoCache(player, cacheflag)
     -- prints the player total range multiplier
-    print(MultiplierManager:GetPlayerRange(player))
-    -- prints the player total range multiplier without the Cracked Crown multiplier
-    print(MultiplierManager:GetPlayerRange(player, true))
+    print(MultiplierManager:GetPlayerRange(player)))
 end
 Mod:AddCallback(ModCallbacks.MC_EVALUATE_CACHE, Mod.DoCache)
 ```
@@ -289,12 +273,10 @@ Mod:AddCallback(ModCallbacks.MC_EVALUATE_CACHE, Mod.DoCache)
 ## GetPlayerShotSpeed
 
 ```lua
-function MultiplierManager:GetPlayerShotSpeed(EntityPlayer : userdata, IsBaseStats : boolean)
+function MultiplierManager:GetPlayerShotSpeed(EntityPlayer : userdata)
 ```
 
 - `EntityPlayer` : userdata
-
-- `IsBaseStats` : Boolean - Just to know if is applying to the base stats - Default False
 
 - `Return` : Float
 
@@ -306,8 +288,6 @@ local Mod = RegisterMod("YourMod", 1)
 function Mod:DoCache(player, cacheflag)
     -- prints the player total shotspeed multiplier
     print(MultiplierManager:GetPlayerShotSpeed(player))
-    -- prints the player total shotspeed multiplier without the Cracked Crown multiplier
-    print(MultiplierManager:GetPlayerShotSpeed(player, true))
 end
 Mod:AddCallback(ModCallbacks.MC_EVALUATE_CACHE, Mod.DoCache)
 ```
@@ -315,12 +295,10 @@ Mod:AddCallback(ModCallbacks.MC_EVALUATE_CACHE, Mod.DoCache)
 ## GetPlayerLuck
 
 ```lua
-function MultiplierManager:GetPlayerLuck(EntityPlayer : userdata, IsBaseStats : boolean)
+function MultiplierManager:GetPlayerLuck(EntityPlayer : userdata)
 ```
 
 - `EntityPlayer` : userdata
-
-- `IsBaseStats` : Boolean - Just to know if is applying to the base stats - Default False
 
 - `Return` : Float
 
